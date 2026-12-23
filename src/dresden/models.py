@@ -5,8 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
-
-import pytz
+from zoneinfo import ZoneInfo
 
 
 @dataclass
@@ -43,7 +42,7 @@ class DisabledParking:
             photo=attr.get("url_www"),
             created_at=datetime.strptime(
                 attr.get("kks_mdd"), "%d.%m.%Y %H:%M:%S"
-            ).replace(tzinfo=pytz.timezone("Europe/Berlin"))
+            ).replace(tzinfo=ZoneInfo("Europe/Berlin"))
             if attr.get("kks_mdd")
             else None,
             longitude=geo[0],
